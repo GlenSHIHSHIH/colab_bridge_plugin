@@ -1,4 +1,4 @@
-"""Offline validation suite for all 9 colab_bridge_plugin runners and registry.json."""
+"""Offline validation suite for all 21 colab_bridge_plugin runners and registry.json."""
 
 from __future__ import annotations
 
@@ -29,12 +29,24 @@ EXPECTED_PLUGINS = {
     "sdxl_art": ("art", "L4", False),
     "flux_art": ("art", "L4", True),
     "rembg_art": ("art", "T4", False),
+    "controlnet_canny": ("art", "L4", True),
+    "depth_anything": ("art", "T4", False),
+    "seamless_pbr": ("art", "L4", False),
     "triposr": ("modeling", "L4", False),
     "instantmesh": ("modeling", "L4", True),
+    "sf3d_mesh": ("modeling", "L4", True),
+    "shap_e_mesh": ("modeling", "T4", False),
     "whisper_asr": ("recognition", "T4", False),
     "yolo_detect": ("recognition", "T4", False),
+    "sam2_segment": ("recognition", "T4", False),
+    "easy_ocr": ("recognition", "T4", False),
+    "clip_tagger": ("recognition", "T4", False),
     "realesrgan_upscale": ("compute", "T4", False),
+    "frame_interpolate": ("compute", "T4", False),
+    "color_grade_lut": ("compute", "T4", False),
     "qwen_vlm": ("intelligence", "L4", True),
+    "qwen_coder": ("intelligence", "L4", True),
+    "kokoro_tts": ("intelligence", "T4", False),
 }
 
 MODEL_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
@@ -46,10 +58,10 @@ def _plugin_files() -> list[Path]:
     return discover_plugin_files(REPO_ROOT)
 
 
-def test_expected_nine_plugins_exist() -> None:
+def test_expected_twenty_one_plugins_exist() -> None:
     files = _plugin_files()
     names = {p.stem for p in files}
-    assert len(files) == 9
+    assert len(files) == 21
     assert names == set(EXPECTED_PLUGINS)
 
 
@@ -120,7 +132,7 @@ def test_plugin_protocol_metadata_and_rendered_script_ast(plugin_path: Path) -> 
         assert target in script
 
 
-def test_pyproject_entry_points_cover_all_nine_plugins() -> None:
+def test_pyproject_entry_points_cover_all_plugins() -> None:
     pyproject_data = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     entry_points = pyproject_data["project"]["entry-points"]["colab_bridge.runners"]
     assert set(entry_points) == set(EXPECTED_PLUGINS)
@@ -143,7 +155,7 @@ def test_registry_json_matches_plugins_and_sha256() -> None:
     assert data["categories"] == CATEGORIES
 
     items = data["plugins"]
-    assert len(items) == 9
+    assert len(items) == 21
     assert {item["name"] for item in items} == set(EXPECTED_PLUGINS)
 
     for item in items:
