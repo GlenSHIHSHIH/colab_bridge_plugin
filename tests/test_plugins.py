@@ -129,6 +129,10 @@ def test_plugin_protocol_metadata_and_rendered_script_ast(plugin_path: Path) -> 
         assert "/content/job_input" in script
         assert "/content/job_output" in script
         assert ".deps_installed" in script
+        assert "HF_HUB_ENABLE_HF_TRANSFER" in script
+        assert "_ensure_disk_space" in script
+        assert "uv pip install --system" in script
+        assert "/root/.cache/huggingface/hub" in script
         assert target in script
 
 

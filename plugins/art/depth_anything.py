@@ -29,24 +29,44 @@ OUTPUT_PATH = Path(__OUTPUT_PATH__)
 DEPS_DIR = Path("/content/.deps_depth_anything")
 
 
+def _ensure_disk_space(min_free_gb: float = 15.0) -> None:
+    target = Path("/content") if Path("/content").exists() else Path(".")
+    free_gb = shutil.disk_usage(target).free / (1024 ** 3)
+    if free_gb >= min_free_gb:
+        return
+    hf_cache = Path("/root/.cache/huggingface/hub")
+    if hf_cache.exists():
+        print(f"[disk_guard] Free disk {free_gb:.2f} GB < {min_free_gb:.1f} GB; clearing {hf_cache}")
+        shutil.rmtree(hf_cache, ignore_errors=True)
+        hf_cache.mkdir(parents=True, exist_ok=True)
+
+
+def _fast_pip_install(*args: str) -> None:
+    """Install dependencies via `uv pip install --system --quiet` with pip fallback."""
+    uv_bin = shutil.which("uv")
+    if not uv_bin:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=False)
+        uv_bin = shutil.which("uv")
+    if uv_bin:
+        try:
+            subprocess.run([uv_bin, "pip", "install", "--system", "--quiet", *args], check=True)
+            return
+        except (subprocess.CalledProcessError, OSError) as exc:
+            print(f"[fast_pip] uv pip install --system failed ({exc}); fallback to pip", file=sys.stderr)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", *args], check=True)
+
+
 def ensure_dependencies() -> None:
+    _ensure_disk_space()
     DEPS_DIR.mkdir(parents=True, exist_ok=True)
     marker = DEPS_DIR / ".deps_installed"
     if marker.exists():
         return
-    subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "pip",
-            "install",
-            "-q",
-            "transformers>=4.46.0",
-            "accelerate>=1.0.0",
-            "Pillow>=10.4.0",
-            "numpy>=1.26.0",
-        ],
-        check=True,
+    _fast_pip_install(
+        "transformers>=4.46.0",
+        "accelerate>=1.0.0",
+        "Pillow>=10.4.0",
+        "numpy>=1.26.0",
     )
     marker.write_text("ok\\n", encoding="utf-8")
 

@@ -21,8 +21,8 @@
       "path": "plugins/art/controlnet_canny.py",
       "filename": "controlnet_canny.py",
       "entry_point": "plugins.art.controlnet_canny:RUNNER",
-      "sha256": "7c6ad3d59f7e6eea9a080e1cc3c8a87490057cf725304944759bbe088a6f616e",
-      "size_bytes": 6150,
+      "sha256": "b847136b2423ef90295860633071389c131e2cfc84fe005b0e9c54a46455041d",
+      "size_bytes": 7245,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/art/controlnet_canny.py"
     },
     {
@@ -37,8 +37,8 @@
       "path": "plugins/art/depth_anything.py",
       "filename": "depth_anything.py",
       "entry_point": "plugins.art.depth_anything:RUNNER",
-      "sha256": "3add148ff224ededeb7933533660cbb4b454a8703fe9255ea3d98331f2f7a2f8",
-      "size_bytes": 4920,
+      "sha256": "f69937ab6b8a48329c84f7e0eafee93f14d5ca2df7bc257e6b743f519d076b1a",
+      "size_bytes": 6019,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/art/depth_anything.py"
     },
     {
@@ -53,8 +53,8 @@
       "path": "plugins/art/flux_art.py",
       "filename": "flux_art.py",
       "entry_point": "plugins.art.flux_art:RUNNER",
-      "sha256": "4b97c73bbe968d420abdf9e66fb58e9f2aeb215acb1ef8ad50b38f4e9fdf82fe",
-      "size_bytes": 4618,
+      "sha256": "5ffeb9dfea3954d4e7027c3f8d7f6a1276a67d82cec5a4cd312a42f8c12c7ea2",
+      "size_bytes": 5709,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/art/flux_art.py"
     },
     {
@@ -69,8 +69,8 @@
       "path": "plugins/art/rembg_art.py",
       "filename": "rembg_art.py",
       "entry_point": "plugins.art.rembg_art:RUNNER",
-      "sha256": "d451001c3f31cf76055089a82001e544e533d65c9127370f5474686136b7871a",
-      "size_bytes": 3778,
+      "sha256": "bb70ffe0754c8b0eff3f3f9ba5d948789f2892db98bdd167980789264e693aea",
+      "size_bytes": 4951,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/art/rembg_art.py"
     },
     {
@@ -85,8 +85,8 @@
       "path": "plugins/art/sdxl_art.py",
       "filename": "sdxl_art.py",
       "entry_point": "plugins.art.sdxl_art:RUNNER",
-      "sha256": "f2389958a9c15a621e669e3cfeaca41e0863ee282374ffd6de71170d30b55601",
-      "size_bytes": 6234,
+      "sha256": "d5965b3b273a0eb08b492d0ae469e518c2b887200121a321c2136767149c6f6f",
+      "size_bytes": 7329,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/art/sdxl_art.py"
     },
     {
@@ -101,8 +101,8 @@
       "path": "plugins/art/seamless_pbr.py",
       "filename": "seamless_pbr.py",
       "entry_point": "plugins.art.seamless_pbr:RUNNER",
-      "sha256": "b0d28c1048cc25551f554f33f762524006666ff9b8034d26801bd531768e8c27",
-      "size_bytes": 6541,
+      "sha256": "61bfd48273dd26eb4c5b26e87c525780e73ce45c01ab9c609c3a8c25a2fcf5a5",
+      "size_bytes": 7636,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/art/seamless_pbr.py"
     },
     {
@@ -117,8 +117,8 @@
       "path": "plugins/modeling/instantmesh.py",
       "filename": "instantmesh.py",
       "entry_point": "plugins.modeling.instantmesh:RUNNER",
-      "sha256": "2b8b749fd39948557986255768bb795f5305df121ec1bbe7bed67dbbd456a687",
-      "size_bytes": 3817,
+      "sha256": "78f24dbb35208833772be240fca374d213d95d5cb8dac5268e4c464a493a41e7",
+      "size_bytes": 4939,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/instantmesh.py"
     },
     {
@@ -133,8 +133,8 @@
       "path": "plugins/modeling/sf3d_mesh.py",
       "filename": "sf3d_mesh.py",
       "entry_point": "plugins.modeling.sf3d_mesh:RUNNER",
-      "sha256": "84261d457aa8b7113413ec12be21b547e368728e71ae2046953631d11c456243",
-      "size_bytes": 3574,
+      "sha256": "075bd7b906b2e3828860500b5144bb93456063c766b5784c23b424599164eb23",
+      "size_bytes": 4696,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/sf3d_mesh.py"
     },
     {
@@ -149,8 +149,8 @@
       "path": "plugins/modeling/shap_e_mesh.py",
       "filename": "shap_e_mesh.py",
       "entry_point": "plugins.modeling.shap_e_mesh:RUNNER",
-      "sha256": "29aa4c8847def0b798e939d3f1a92f41d0ca5e3391fee8a97f7b1f7096efef65",
-      "size_bytes": 4745,
+      "sha256": "0cbb1e81660d143f8525ba074522dead9026eaa7ee4759774cf1e34dc4846689",
+      "size_bytes": 5854,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/shap_e_mesh.py"
     },
     {
@@ -165,8 +165,8 @@
       "path": "plugins/modeling/triposr.py",
       "filename": "triposr.py",
       "entry_point": "plugins.modeling.triposr:RUNNER",
-      "sha256": "e3d55748319595a63933a160c5bf4a429fe15695f2c95850b18cff7cbea6532d",
-      "size_bytes": 4112,
+      "sha256": "67168915cfffcd6c5e4c5879189724c2dc90c78a7813d31f18259177839990e1",
+      "size_bytes": 5248,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/triposr.py"
     },
     {
@@ -181,8 +181,8 @@
       "path": "plugins/recognition/clip_tagger.py",
       "filename": "clip_tagger.py",
       "entry_point": "plugins.recognition.clip_tagger:RUNNER",
-      "sha256": "9aabc0bf7ae692e20ca6442c3eb6911d11901af588f494169810db9f39ad7497",
-      "size_bytes": 6191,
+      "sha256": "79797cc220c11bf7bb2910937f6cae934977159cd35aeb1f09a87b030c94c59d",
+      "size_bytes": 7298,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/clip_tagger.py"
     },
     {
@@ -197,8 +197,8 @@
       "path": "plugins/recognition/easy_ocr.py",
       "filename": "easy_ocr.py",
       "entry_point": "plugins.recognition.easy_ocr:RUNNER",
-      "sha256": "6b66a714e72e644b185cafa1992e31285309becef7223d43a618df0c48993376",
-      "size_bytes": 4191,
+      "sha256": "80bb017c8b947c8c8c1d7480283ce2f44288610c5b66bc40307c644498a2fb44",
+      "size_bytes": 5368,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/easy_ocr.py"
     },
     {
@@ -213,8 +213,8 @@
       "path": "plugins/recognition/sam2_segment.py",
       "filename": "sam2_segment.py",
       "entry_point": "plugins.recognition.sam2_segment:RUNNER",
-      "sha256": "4dd6624a8cee5572a336c5aa7667d5c3f749e8f65742f085f8b6fde9e65171d1",
-      "size_bytes": 5173,
+      "sha256": "0a4e0d3a25c040a04aef35a803b124c3c87e44d2ad084838debcb37433219bf3",
+      "size_bytes": 6276,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/sam2_segment.py"
     },
     {
@@ -229,8 +229,8 @@
       "path": "plugins/recognition/whisper_asr.py",
       "filename": "whisper_asr.py",
       "entry_point": "plugins.recognition.whisper_asr:RUNNER",
-      "sha256": "040352d89658e1bd5f6ca017e20442aa386902b87c6603a557821fbc5954cf42",
-      "size_bytes": 5052,
+      "sha256": "ced8ed62d05ac22ab3525b14e0b68ccb5a997a56b550641146294dfc2ee6f3f0",
+      "size_bytes": 6229,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/whisper_asr.py"
     },
     {
@@ -245,8 +245,8 @@
       "path": "plugins/recognition/yolo_detect.py",
       "filename": "yolo_detect.py",
       "entry_point": "plugins.recognition.yolo_detect:RUNNER",
-      "sha256": "fcbdfa51da164795763e736981903e5921fc6d78cc099251f6b1cca3c831f819",
-      "size_bytes": 4633,
+      "sha256": "65977bca304d257152e2ba75dcc2c161d97893f9942626c3a11e1a8dde6dc7a6",
+      "size_bytes": 5810,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/yolo_detect.py"
     },
     {
@@ -261,8 +261,8 @@
       "path": "plugins/compute/color_grade_lut.py",
       "filename": "color_grade_lut.py",
       "entry_point": "plugins.compute.color_grade_lut:RUNNER",
-      "sha256": "60ec1f62692b8ce066b24b9a058a62276f7fb29cc8ca49ce557bcb21e17c814f",
-      "size_bytes": 7255,
+      "sha256": "400b5688cc494f9ce027d28f7153b0c6cbda9cdd2abc9b7bdcc17020465f6061",
+      "size_bytes": 8428,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/compute/color_grade_lut.py"
     },
     {
@@ -277,8 +277,8 @@
       "path": "plugins/compute/frame_interpolate.py",
       "filename": "frame_interpolate.py",
       "entry_point": "plugins.compute.frame_interpolate:RUNNER",
-      "sha256": "af9d0e1b0818c5e93599019004ecac9a1ff0a851db1de20d3e898d7bfd78d0c2",
-      "size_bytes": 6640,
+      "sha256": "08d009b1bf12e9b5d869cf72057f18ea3dd9f6345a21bc5f908c99a807279030",
+      "size_bytes": 7813,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/compute/frame_interpolate.py"
     },
     {
@@ -293,8 +293,8 @@
       "path": "plugins/compute/realesrgan_upscale.py",
       "filename": "realesrgan_upscale.py",
       "entry_point": "plugins.compute.realesrgan_upscale:RUNNER",
-      "sha256": "e294c238ac5f1bf5d01c293c6ff87e33b8a3852cbabb547726a0190cb0e4291d",
-      "size_bytes": 5386,
+      "sha256": "6de103a0ab6f8935d6fcc00a61ea72da434b10b9c9abd5818a3a01937ba6bf56",
+      "size_bytes": 6555,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/compute/realesrgan_upscale.py"
     },
     {
@@ -309,8 +309,8 @@
       "path": "plugins/intelligence/kokoro_tts.py",
       "filename": "kokoro_tts.py",
       "entry_point": "plugins.intelligence.kokoro_tts:RUNNER",
-      "sha256": "f43f6c2cdbb856b23ec98ecb9cfe686ddaa23d28719d8b41e28c12d9deb80ec3",
-      "size_bytes": 6037,
+      "sha256": "973d2d8ee2dcd45ba6ac906f590956cf248bd83fbf82e4d25b2f12a3b3d56158",
+      "size_bytes": 7136,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/intelligence/kokoro_tts.py"
     },
     {
@@ -325,8 +325,8 @@
       "path": "plugins/intelligence/qwen_coder.py",
       "filename": "qwen_coder.py",
       "entry_point": "plugins.intelligence.qwen_coder:RUNNER",
-      "sha256": "73d65438c9ab73f3c07c7d63aad28a6c315c7624bfde9386f51ea4b7e3d533bc",
-      "size_bytes": 5922,
+      "sha256": "af7f77158d1c6da4cb2b6fb873b7fe8496a2c7e806f287679631313fa394d6c3",
+      "size_bytes": 7029,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/intelligence/qwen_coder.py"
     },
     {
@@ -341,8 +341,8 @@
       "path": "plugins/intelligence/qwen_vlm.py",
       "filename": "qwen_vlm.py",
       "entry_point": "plugins.intelligence.qwen_vlm:RUNNER",
-      "sha256": "5a2e622f883f1623081568f80dd5a4ce4b89bd2eb3beb49b1b0be34c61684438",
-      "size_bytes": 6066,
+      "sha256": "e5d4da49a71f2250c5830128d661613b162bf96774bd545958a004bbf0dbc5be",
+      "size_bytes": 7165,
       "download_url": "https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/intelligence/qwen_vlm.py"
     }
   ]

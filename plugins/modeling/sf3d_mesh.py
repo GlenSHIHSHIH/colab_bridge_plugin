@@ -28,7 +28,35 @@ OUTPUT_GLB = Path(__OUTPUT_PATH__)
 REPO_DIR = Path("/content/stable-fast-3d")
 
 
+def _ensure_disk_space(min_free_gb: float = 15.0) -> None:
+    target = Path("/content") if Path("/content").exists() else Path(".")
+    free_gb = shutil.disk_usage(target).free / (1024 ** 3)
+    if free_gb >= min_free_gb:
+        return
+    hf_cache = Path("/root/.cache/huggingface/hub")
+    if hf_cache.exists():
+        print(f"[disk_guard] Free disk {free_gb:.2f} GB < {min_free_gb:.1f} GB; clearing {hf_cache}")
+        shutil.rmtree(hf_cache, ignore_errors=True)
+        hf_cache.mkdir(parents=True, exist_ok=True)
+
+
+def _fast_pip_install(*args: str) -> None:
+    """Install dependencies via `uv pip install --system --quiet` with pip fallback."""
+    uv_bin = shutil.which("uv")
+    if not uv_bin:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=False)
+        uv_bin = shutil.which("uv")
+    if uv_bin:
+        try:
+            subprocess.run([uv_bin, "pip", "install", "--system", "--quiet", *args], check=True)
+            return
+        except (subprocess.CalledProcessError, OSError) as exc:
+            print(f"[fast_pip] uv pip install --system failed ({exc}); fallback to pip", file=sys.stderr)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", *args], check=True)
+
+
 def ensure_dependencies() -> None:
+    _ensure_disk_space()
     if not REPO_DIR.exists():
         subprocess.run(
             ["git", "clone", "--depth", "1", "https://github.com/Stability-AI/stable-fast-3d.git", str(REPO_DIR)],
@@ -37,11 +65,8 @@ def ensure_dependencies() -> None:
     marker = REPO_DIR / ".deps_installed"
     if marker.exists():
         return
-    subprocess.run(
-        [sys.executable, "-m", "pip", "install", "-q", "-r", str(REPO_DIR / "requirements.txt")],
-        check=True,
-    )
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rembg>=2.0.59", "trimesh>=4.4.0"], check=True)
+    _fast_pip_install("-r", str(REPO_DIR / "requirements.txt"))
+    _fast_pip_install("rembg>=2.0.59", "trimesh>=4.4.0")
     marker.write_text("ok\\n", encoding="utf-8")
 
 
