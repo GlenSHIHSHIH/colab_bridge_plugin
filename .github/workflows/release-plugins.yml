@@ -1,0 +1,79 @@
+name: Validate & Release Plugins
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    name: Validate Plugins & Registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dev dependencies
+        run: uv sync --dev
+
+      - name: Run offline plugin test suite
+        run: uv run pytest -v
+
+      - name: Verify registry.json matches plugins and SHA256
+        run: uv run python scripts/build_registry.py --check
+
+  release:
+    name: Package & Publish Release
+    needs: validate
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package single plugins, registry.json, and bundle tarball
+        run: |
+          mkdir -p dist
+          cp registry.json dist/registry.json
+          tar -czf dist/colab-bridge-plugins-all.tar.gz plugins/ registry.json pyproject.toml README.md
+          find plugins -mindepth 2 -maxdepth 2 -type f -name '*.py' ! -name '_*' -exec cp {} dist/ \;
+          ls -la dist/
+
+      - name: Determine release tag & title
+        id: meta
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            echo "tag_name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+            echo "release_name=colab_bridge_plugin ${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag_name=plugins-latest" >> "$GITHUB_OUTPUT"
+            echo "release_name=colab_bridge_plugin (Latest Main)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: ${{ steps.meta.outputs.release_name }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            dist/*.py
+            dist/registry.json
+            dist/colab-bridge-plugins-all.tar.gz

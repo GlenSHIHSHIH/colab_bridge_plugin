@@ -1,0 +1,156 @@
+"""Ultralytics YOLOv11 影像物件偵測與標註外掛（零外部依賴）。"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+PLUGIN_META: dict[str, object] = {
+    "name": "yolo_detect",
+    "display_name": "Ultralytics YOLOv11 Detection",
+    "category": "recognition",
+    "description": "高速影像物件偵測、邊界框座標 JSON 輸出與可視化標註圖產生",
+    "default_gpu": "T4",
+    "default_high_mem": False,
+    "version": "1.0.0",
+}
+
+_SCRIPT_TEMPLATE = '''"""Auto-generated Colab runner for Ultralytics YOLOv11 (yolo_detect)."""
+
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+INPUT_DIR = Path("/content/job_input")
+OUTPUT_DIR = Path("/content/job_output")
+OUTPUT_PATH = Path(__OUTPUT_PATH__)
+DEPS_DIR = Path("/content/.deps_yolo_detect")
+
+
+def ensure_dependencies() -> None:
+    DEPS_DIR.mkdir(parents=True, exist_ok=True)
+    marker = DEPS_DIR / ".deps_installed"
+    if marker.exists():
+        return
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "-q",
+            "ultralytics>=8.3.0",
+            "Pillow>=10.4.0",
+        ],
+        check=True,
+    )
+    marker.write_text("ok\\n", encoding="utf-8")
+
+
+def collect_images() -> list[Path]:
+    exts = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
+    if not INPUT_DIR.exists():
+        raise FileNotFoundError(f"Input directory missing: {INPUT_DIR}")
+    images = sorted(
+        p for p in INPUT_DIR.iterdir() if p.is_file() and p.suffix.lower() in exts
+    )
+    if not images:
+        raise FileNotFoundError(f"No input images found in {INPUT_DIR}")
+    return images
+
+
+def run_inference() -> None:
+    from ultralytics import YOLO
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    conf = 0.25
+    model_weights = "yolo11x.pt"
+    cfg_file = INPUT_DIR / "config.json"
+    if cfg_file.is_file():
+        cfg = json.loads(cfg_file.read_text(encoding="utf-8"))
+        conf = float(cfg.get("conf", conf))
+        model_weights = str(cfg.get("weights", model_weights))
+
+    images = collect_images()
+    model = YOLO(model_weights)
+    results_summary = []
+
+    for img_path in images:
+        preds = model.predict(source=str(img_path), conf=conf, verbose=False)
+        res = preds[0]
+        annotated_path = OUTPUT_DIR / f"{img_path.stem}_detected.png"
+        res.save(filename=str(annotated_path))
+
+        detections = []
+        names = res.names or {}
+        if res.boxes is not None:
+            for box in res.boxes:
+                cls_id = int(box.cls[0].item())
+                detections.append(
+                    {
+                        "class_id": cls_id,
+                        "class_name": str(names.get(cls_id, cls_id)),
+                        "confidence": round(float(box.conf[0].item()), 4),
+                        "bbox_xyxy": [round(float(v), 2) for v in box.xyxy[0].tolist()],
+                    }
+                )
+
+        results_summary.append(
+            {
+                "image": img_path.name,
+                "annotated_image": str(annotated_path),
+                "count": len(detections),
+                "detections": detections,
+            }
+        )
+
+    json_out = OUTPUT_DIR / "detections.json"
+    json_out.write_text(
+        json.dumps(
+            {
+                "plugin": "yolo_detect",
+                "weights": model_weights,
+                "conf_threshold": conf,
+                "files": results_summary,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\\n",
+        encoding="utf-8",
+    )
+
+    if OUTPUT_PATH != json_out:
+        shutil.copy2(json_out, OUTPUT_PATH)
+    print(f"[yolo_detect] Detections saved to {json_out} and synced to {OUTPUT_PATH}")
+
+
+def main() -> None:
+    ensure_dependencies()
+    run_inference()
+
+
+if __name__ == "__main__":
+    main()
+'''
+
+
+@dataclass(frozen=True)
+class YoloDetectRunner:
+    """RunnerPlugin implementation for Ultralytics YOLOv11."""
+
+    name: str = str(PLUGIN_META["name"])
+    display_name: str = str(PLUGIN_META["display_name"])
+    description: str = str(PLUGIN_META["description"])
+    default_gpu: str | None = str(PLUGIN_META["default_gpu"])
+    default_high_mem: bool | None = bool(PLUGIN_META["default_high_mem"])
+
+    def render_script(self, output_path: str = "/content/job_output/model.glb") -> str:
+        """Render the standalone Colab Python execution script."""
+        return _SCRIPT_TEMPLATE.replace("__OUTPUT_PATH__", repr(output_path))
+
+
+RUNNER = YoloDetectRunner()

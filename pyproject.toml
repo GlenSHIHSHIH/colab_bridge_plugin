@@ -1,0 +1,33 @@
+[project]
+name = "colab-bridge-plugin"
+version = "1.0.0"
+description = "Multi-domain AI runner plugins for colab_bridge (Art, 3D Modeling, Recognition, Compute, Intelligence)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.entry-points."colab_bridge.runners"]
+sdxl_art = "plugins.art.sdxl_art:RUNNER"
+flux_art = "plugins.art.flux_art:RUNNER"
+rembg_art = "plugins.art.rembg_art:RUNNER"
+triposr = "plugins.modeling.triposr:RUNNER"
+instantmesh = "plugins.modeling.instantmesh:RUNNER"
+whisper_asr = "plugins.recognition.whisper_asr:RUNNER"
+yolo_detect = "plugins.recognition.yolo_detect:RUNNER"
+realesrgan_upscale = "plugins.compute.realesrgan_upscale:RUNNER"
+qwen_vlm = "plugins.intelligence.qwen_vlm:RUNNER"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["plugins"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
