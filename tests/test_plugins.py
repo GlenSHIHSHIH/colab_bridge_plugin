@@ -1,4 +1,4 @@
-"""Offline validation suite for all 22 colab_bridge_plugin runners and registry.json."""
+"""Offline validation suite for all 21 colab_bridge_plugin runners and registry.json."""
 
 from __future__ import annotations
 
@@ -36,7 +36,6 @@ EXPECTED_PLUGINS = {
     "instantmesh": ("modeling", "L4", True),
     "sf3d_mesh": ("modeling", "L4", True),
     "shap_e_mesh": ("modeling", "T4", False),
-    "hunyuan3d_21": ("modeling", "L4", True),
     "whisper_asr": ("recognition", "T4", False),
     "yolo_detect": ("recognition", "T4", False),
     "sam2_segment": ("recognition", "T4", False),
@@ -59,10 +58,10 @@ def _plugin_files() -> list[Path]:
     return discover_plugin_files(REPO_ROOT)
 
 
-def test_expected_twenty_two_plugins_exist() -> None:
+def test_expected_twenty_one_plugins_exist() -> None:
     files = _plugin_files()
     names = {p.stem for p in files}
-    assert len(files) == 22
+    assert len(files) == 21
     assert names == set(EXPECTED_PLUGINS)
 
 
@@ -160,7 +159,7 @@ def test_registry_json_matches_plugins_and_sha256() -> None:
     assert data["categories"] == CATEGORIES
 
     items = data["plugins"]
-    assert len(items) == 22
+    assert len(items) == 21
     assert {item["name"] for item in items} == set(EXPECTED_PLUGINS)
 
     for item in items:
@@ -170,39 +169,3 @@ def test_registry_json_matches_plugins_and_sha256() -> None:
         assert item["sha256"] == hashlib.sha256(raw).hexdigest()
         assert item["size_bytes"] == len(raw)
         assert item["download_url"] == f"{RAW_BASE_URL}/{item['path']}"
-
-
-def test_hunyuan3d_21_worker_script_ast_and_pbr_contract() -> None:
-    module = importlib.import_module("plugins.modeling.hunyuan3d_21")
-    code = module.RUNNER.render_script("/content/job_output/model.glb")
-    tree = ast.parse(code)
-
-    worker_code: str | None = None
-    for node in tree.body:
-        if isinstance(node, ast.Assign):
-            for target in node.targets:
-                if isinstance(target, ast.Name) and target.id == "_INFER_WORKER_CODE":
-                    worker_code = ast.literal_eval(node.value)
-                    break
-
-    assert isinstance(worker_code, str)
-    ast.parse(worker_code)
-
-    assert "/content/venvs/hunyuan3d_21" in code
-    assert ".deps_installed_v2" in code
-    assert "fast-simplification" in code
-    assert "_install_basicsr_pure" in code
-    assert "compile_mesh_painter.sh" in code
-    assert "RealESRGAN_x4plus.pth" in code
-    assert '"--stage"' in code
-    assert '"shape"' in code
-    assert '"paint"' in code
-    assert "tencent/Hunyuan3D-2.1" in worker_code
-    assert "_patch_low_ram_torch_load" in worker_code
-    assert "set_default_dtype" in worker_code
-    assert "simplify_quadric_decimation" in worker_code
-    assert "use_remesh=False" in worker_code
-    assert "PBRMaterial" in worker_code
-    assert "metallicRoughnessTexture" in worker_code
-    assert "is_four_view_sheet" in worker_code
-    assert "_flood_fill_remove_background" in worker_code
