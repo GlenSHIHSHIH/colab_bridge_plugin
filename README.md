@@ -1,10 +1,10 @@
 # `colab_bridge_plugin`
 
-官方多領域 AI Runner 外掛庫，專為 [`colab_bridge`](https://github.com/GlenSHIHSHIH/colab_bridge) 設計。涵蓋 **美術、3D 建模、辨識、運算、智能** 5 大領域共 **21 個零依賴（Zero-Dependency）自包含外掛**，支援單檔熱丟入 `plugins/`、Dashboard / CLI 一鍵安裝，以及透過 `uv pip install` 以 Python `entry_points` 一次安裝全部外掛。
+官方多領域 AI Runner 外掛庫，專為 [`colab_bridge`](https://github.com/GlenSHIHSHIH/colab_bridge) 設計。涵蓋 **美術、3D 建模、辨識、運算、智能** 5 大領域共 **22 個零依賴（Zero-Dependency）自包含外掛**，支援單檔熱丟入 `plugins/`、Dashboard / CLI 一鍵安裝，以及透過 `uv pip install` 以 Python `entry_points` 一次安裝全部外掛。
 
 ---
 
-## 📦 外掛分類總表（5 大領域 × 21 個外掛）
+## 📦 外掛分類總表（5 大領域 × 22 個外掛）
 
 | 領域 | 外掛名稱 (`name`) | 顯示名稱 | 預設 GPU | High-RAM | 說明 | Raw 下載網址 |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -18,6 +18,7 @@
 | **建模 (`modeling`)** | `instantmesh` | InstantMesh Multi-View 3D | `L4` | `true` | Zero123++ 多視角擴散與 LRM 稀疏重建生成結構完整 3D `.glb` | [instantmesh.py](https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/instantmesh.py) |
 | **建模 (`modeling`)** | `sf3d_mesh` | Stable Fast 3D (SF3D) 極速網格 | `L4` | `true` | 單圖極速重建含 UV 展開與材質之 `.glb` 3D 模型 | [sf3d_mesh.py](https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/sf3d_mesh.py) |
 | **建模 (`modeling`)** | `shap_e_mesh` | Shap-E 快速白箱 3D 原型 | `T4` | `false` | 極省 CU 的文字／圖片轉白箱 3D 網格 `.glb` 原型工具 | [shap_e_mesh.py](https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/shap_e_mesh.py) |
+| **建模 (`modeling`)** | `hunyuan3d_21` | Tencent Hunyuan3D-2.1 (PBR) | `L4` | `true` | 100% 開源免 Token：Hunyuan3D-2.1 3.3B 幾何 + 2B PBR 貼圖（BaseColor + Metallic + Roughness），自動支援 4-View Sheet 裁切正面與兩階段防 OOM。 | [hunyuan3d_21.py](https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/modeling/hunyuan3d_21.py) |
 | **辨識 (`recognition`)** | `whisper_asr` | Whisper large-v3-turbo ASR | `T4` | `false` | 多語系高精度語音辨識，自動產出時間軸 JSON、逐字稿與 `.srt` 字幕 | [whisper_asr.py](https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/whisper_asr.py) |
 | **辨識 (`recognition`)** | `yolo_detect` | Ultralytics YOLOv11 Detection | `T4` | `false` | 高速影像物件偵測、邊界框 JSON 與標註圖產生 | [yolo_detect.py](https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/yolo_detect.py) |
 | **辨識 (`recognition`)** | `sam2_segment` | SAM 2 自動物件分割遮罩 | `T4` | `false` | 自動分割圖片前景與物件遮罩，輸出透明 PNG 與遮罩 JSON | [sam2_segment.py](https://raw.githubusercontent.com/GlenSHIHSHIH/colab_bridge_plugin/main/plugins/recognition/sam2_segment.py) |
@@ -38,13 +39,13 @@
 
 ### 方式一：`uv pip install` 全家桶一鍵安裝（`entry_points` 自動探索）
 
-所有 21 個外掛已註冊於 `pyproject.toml` 的 `[project.entry-points."colab_bridge.runners"]`，直接在 `colab_bridge` 虛擬環境安裝本套件即可自動載入：
+所有 22 個外掛已註冊於 `pyproject.toml` 的 `[project.entry-points."colab_bridge.runners"]`，直接在 `colab_bridge` 虛擬環境安裝本套件即可自動載入：
 
 ```bash
 uv pip install git+https://github.com/GlenSHIHSHIH/colab_bridge_plugin.git
 ```
 
-安裝完成後重啟 `colab-bridge serve`，即可透過 `GET /api/v1/3d/models` 或 Dashboard 下拉選單看到全部 21 個 `entry_point` 外掛。
+安裝完成後重啟 `colab-bridge serve`，即可透過 `GET /api/v1/3d/models` 或 Dashboard 下拉選單看到全部 22 個 `entry_point` 外掛。
 
 ---
 
